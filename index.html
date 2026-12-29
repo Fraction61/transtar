@@ -76,7 +76,7 @@ nav{justify-content:center;flex-wrap:wrap;margin:15px 0 0;font-size:14px}
   <div class="line"><span id="state" role="status"></span><button id="stop" type="button">暂停</button></div>
   <a id="save" download="transtar-Setup.msi" hidden>没有弹出下载？点此保存</a>
 </div>
-<nav aria-label="其他下载方式"><a id="direct" download="transtar-Setup.msi" href="transtar-Setup.msi?v=1.13.1">直接下载</a><span aria-hidden="true">·</span><a id="release" href="https://github.com/Fraction61/transtar/releases/download/v1.13.1/transtar-Setup.msi">GitHub 备用下载</a></nav>
+<nav aria-label="其他下载方式"><a id="direct" download="transtar-Setup.msi" href="transtar-Setup.msi?v=1.13.1">直接下载</a><span aria-hidden="true">·</span><a id="release" href="https://github.com/Fraction61/transtar/releases/download/v1.13.1/transtar-Setup.msi">GitHub 备用下载</a></nav><nav aria-label="国内备用下载"><a href="https://pan.baidu.com/s/1FiJ3cmh9gYrB7hdZMX8pnw?pwd=6661" target="_blank" rel="noopener noreferrer">百度网盘</a></nav><p class="spec">百度网盘可能需要登录或使用客户端。</p>
 <p class="spec">Windows 10 / 11 &nbsp;·&nbsp; 64 位 &nbsp;·&nbsp; 14.6 MB</p>
 <p style="margin:8px 0 0;font-size:14px;color:var(--sub)">旧版用户请先从托盘退出 transtar，再运行安装包。<br>升级保留设置，今后联网启动时会检查更新。</p>
 
@@ -133,7 +133,7 @@ nav{justify-content:center;flex-wrap:wrap;margin:15px 0 0;font-size:14px}
     paused = true;
     if (controller) controller.abort();
   };
-  [el('direct'), el('release')].forEach(a => a.addEventListener('click', () => {
+  document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => {
     if (active) stop.click();
   }));
   async function read(index, checkSpeed) {
