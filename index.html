@@ -36,6 +36,22 @@ details[open] summary:after{content:"－"}
 code{font:13px/1.4 Consolas,monospace;word-break:break-all;user-select:all}
 #next{background:#e1eefb;margin:16px 0 0;padding:10px 12px;text-align:left;font-size:14px;border-left:4px solid var(--blue)}
 @media(max-width:500px),(max-height:660px){section{padding:22px 22px 18px}.logo{width:72px;height:72px}h1{font-size:50px}.tag{font-size:16px}.caption{font-size:14px;margin:14px auto 20px}.spec{font-size:14px}.cta{font-size:20px}.help{padding:0 18px 16px}body{padding:24px 18px 36px}}
+[hidden]{display:none!important}
+button{color:inherit;font:inherit;cursor:pointer}
+button.cta{width:calc(100% - 4px);font-family:inherit;font-weight:700;letter-spacing:1px}
+button:focus-visible{outline:3px solid #235b9b;outline-offset:4px}
+.cta[aria-disabled=true]{pointer-events:none}
+#transfer,#handoff{background:#dfecf8;margin:17px 0 0;padding:11px 13px;text-align:left;font-size:14px;border-left:4px solid var(--blue)}
+#address{width:100%;padding:5px 0;border:0;font:700 15px/1.4 'Times New Roman',serif;color:var(--ink);background:none}
+.line,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{justify-content:center;flex-wrap:wrap;margin:15px 0 0;font-size:14px}
+#stop{background:none;padding:1px 0;color:#274f7c;text-decoration:underline;text-underline-offset:3px;border:none;white-space:nowrap}
+#meter{display:block;width:100%;height:9px;background:white;border:1px solid var(--ink);margin:1px 0 8px;accent-color:var(--blue)}
+#meter::-webkit-progress-bar{background:white}
+#meter::-webkit-progress-value{background:var(--blue)}
+#save{display:inline-block;margin-top:4px}
+.spec{margin-top:10px}
+@media(max-width:370px){section{padding:18px 12px}body{padding:16px 12px 26px}nav{gap:6px}}
 </style>
 <meta name="transtar-campaign" content="TRANSTAROPEN1.eyJ2IjoxLCJvbHltcHVzIjoyNTM0MDIzMDA3OTksImZlc3RpdmFscyI6MjUzNDAyMzAwNzk5fQ==.WeCMKSlgGOEUpDaTK5oSS1s9hSxLtWb3UILXymjpBBr9zF3MdN59iGeQHlsWIV4KJZbuyInarCbEMHXM/gNImHzRS4+hPsMOMMXrYrEbOw3HtMO/hX/yylUOlsmvrCjAj7fNdCsxTQAY4LWWcPuH3bi4MvOxfo04S1Zyojc8eBWPRn+/I0E8NEvh32zbb//k1zfQ3HHe8lEN2hX37NR4J6sTD1ZcieaCayaB0OpeBb1pBCc+sB9BeK6R/XBZT9Kk642M8M9w3vD7Z/t7I4TP2AUxAhqMSLQVXAIfLq/6TuhvQ0I66DVXeci46lOAvaw4JHFOwaigGZ7YS7gEQAmwaHriTlGQG5CIjmDVcXn2rOxrMOISEFHeI9usVwncO8BJMXvumTAk2Gn+ZN7yEpsuQcwGOF7xpT+eg/drrXDKLZR8XQl3LZmLNaaciEV4X2btP44j2SsgjxhT3KIn7xgL/Ktr3qJ4+x6iJjXHsyc3KrDv+z95iOT8SkDXK/UE0zXV">
 </head>
@@ -50,10 +66,20 @@ code{font:13px/1.4 Consolas,monospace;word-break:break-all;user-select:all}
 <p style="font-size:14px;color:var(--blue);margin:10px 0 0">白石神殿已开放领取 · 升级后在「外观换肤」中启用</p>
 <p class="caption">鼠标悬停查词，按住 <kbd>Ctrl</kbd> 划过整段。<br>松开按键，译文就在鼠标旁。</p>
 <a class="cta" id="download" href="transtar-Setup.msi?v=1.13.1" download="transtar-Setup.msi"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 1h4v10h3V8h3v5h-3v3h-3v3h-4v-3H7v-3H4V8h3v3h3zM1 17h3v4h16v-4h3v7H1z"/></svg>下载安装</a>
+<button class="cta" id="copy" type="button" hidden>复制电脑版下载地址</button>
+<div id="handoff" hidden>
+  <label for="address">请在 Windows 电脑上打开此网址</label>
+  <input id="address" readonly value="https://fraction61.github.io/transtar/">
+</div>
+<div id="transfer" hidden>
+  <progress id="meter" max="14626816" value="0" aria-label="下载进度"></progress>
+  <div class="line"><span id="state" role="status"></span><button id="stop" type="button">暂停</button></div>
+  <a id="save" download="transtar-Setup.msi" hidden>没有弹出下载？点此保存</a>
+</div>
+<nav aria-label="其他下载方式"><a id="direct" download="transtar-Setup.msi" href="transtar-Setup.msi?v=1.13.1">直接下载</a><span aria-hidden="true">·</span><a id="release" href="https://github.com/Fraction61/transtar/releases/download/v1.13.1/transtar-Setup.msi">GitHub 备用下载</a></nav>
 <p class="spec">Windows 10 / 11 &nbsp;·&nbsp; 64 位 &nbsp;·&nbsp; 14.6 MB</p>
 <p style="margin:8px 0 0;font-size:14px;color:var(--sub)">旧版用户请先从托盘退出 transtar，再运行安装包。<br>升级保留设置，今后联网启动时会检查更新。</p>
-<p style="margin:9px 0 0;font-size:14px"><a href="https://github.com/Fraction61/transtar/raw/refs/heads/main/transtar-Setup.msi?v=1.13.1">下载中断？试试 GitHub 备用链接</a></p>
-<div role="status" id="next" hidden>下载完成后，打开 <b>transtar-Setup.msi</b>，在安装向导中点击「安装」。</div>
+
 </section>
 <details><summary>安装说明与文件校验</summary>
 <div class="help">
@@ -67,7 +93,147 @@ code{font:13px/1.4 Consolas,monospace;word-break:break-all;user-select:all}
 </div></details>
 </main>
 <script>
-document.getElementById('download').addEventListener('click',function(){document.getElementById('next').hidden=false});
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const main = el('download'), label = main.lastChild, copy = el('copy');
+  const meter = el('meter'), state = el('state'), stop = el('stop'), save = el('save');
+  const version = document.querySelector('meta[name="transtar-version"]').content;
+  const expected = document.querySelector('.help code').textContent.trim();
+  const total = meter.max;
+  const sources = [main.href, 'https://raw.githubusercontent.com/Fraction61/transtar/v' + version + '/transtar-Setup.msi'];
+  if (location.protocol === 'file:') {
+    el('direct').href = main.href;
+    return;
+  }
+  if (/Android|iPhone|iPod|iPad/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+    main.hidden = true;
+    copy.hidden = el('handoff').hidden = false;
+    const address = el('address');
+    address.onclick = () => address.select();
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(address.value);
+        copy.textContent = '已复制，发到电脑上打开';
+      } catch {
+        address.focus();
+        address.select();
+        copy.textContent = '请长按下方网址复制';
+      }
+    };
+    return;
+  }
+  if (!window.fetch || !window.AbortController || !window.ReadableStream ||
+      !window.crypto || !crypto.subtle || !URL.createObjectURL) return;
+  let data, offset = 0, active = false, paused = false, controller;
+  const percent = () => Math.floor(offset / total * 100) + '%';
+  const show = text => { state.textContent = text; meter.value = offset; };
+  stop.onclick = () => {
+    paused = true;
+    if (controller) controller.abort();
+  };
+  [el('direct'), el('release')].forEach(a => a.addEventListener('click', () => {
+    if (active) stop.click();
+  }));
+  async function read(index, checkSpeed) {
+    const local = controller = new AbortController();
+    let timer, slow;
+    const start = offset;
+    const timeout = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => local.abort(), 6500);
+    };
+    timeout();
+    try {
+      const response = await fetch(sources[index], {
+        signal: local.signal, cache:'no-store', credentials:'omit',
+        headers: offset ? {Range:'bytes=' + offset + '-'} : {}
+      });
+      if (response.status !== 200 && response.status !== 206) throw Error('status');
+      const from = response.status === 200 ? 0 : offset;
+      const length = response.headers.get('Content-Length');
+      if ((length !== null && Number(length) !== total - from) || !response.body) throw Error('size');
+      const range = response.headers.get('Content-Range');
+      if (range && range !== 'bytes ' + from + '-' + (total-1) + '/' + total) throw Error('range');
+      const reader = response.body.getReader();
+      offset = from;
+      let previous = from;
+      if (checkSpeed) slow = setInterval(() => {
+        if (offset - previous < (index ? 96 : 512) * 1024 && total - offset > 128 * 1024) local.abort();
+        previous = offset;
+      }, 6000);
+      let last = -1;
+      while (true) {
+        timeout();
+        const {done,value} = await reader.read();
+        if (paused || local.signal.aborted) throw Error('stopped');
+        if (done) break;
+        if (offset + value.length > total) { offset = start > from ? 0 : start; throw Error('overflow'); }
+        data.set(value, offset);
+        offset += value.length;
+        if (last !== percent()) {
+          last = percent();
+          show((start && !from ? '不支持续传，重新下载' : index ? '备用线路' : '官网线路') + ' · ' + last);
+        }
+      }
+      if (offset !== total) throw Error('incomplete');
+    } finally {
+      clearTimeout(timer);
+      clearInterval(slow);
+      local.abort();
+      controller = null;
+    }
+  }
+  async function verify() {
+    show('正在校验安装包…');
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+    return Array.from(digest, n => n.toString(16).padStart(2,'0')).join('') === expected;
+  }
+  main.addEventListener('click', async e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || save.href) return;
+    e.preventDefault();
+    if (active) return;
+    active = true;
+    paused = false;
+    el('transfer').hidden = stop.hidden = meter.hidden = false;
+    main.setAttribute('aria-disabled','true');
+    label.nodeValue = '正在下载…';
+    let corrupt = false;
+    try {
+      if (!data) data = new Uint8Array(total);
+      for (const attempt of [0,1,2]) {
+        if (paused) break;
+        show(attempt ? '切换线路中 · 已下载 ' + percent() : offset ? '正在续传 · ' + percent() : '正在连接官网…');
+        try {
+          if (offset < total) await read(attempt % 2, attempt < 2);
+        } catch {
+          if (navigator.onLine === false) break;
+          continue;
+        }
+        if (paused) break;
+        if (!await verify()) { corrupt = true; offset = 0; continue; }
+        if (paused) break;
+        save.href = main.href = URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));
+        data = null;
+        save.hidden = false;
+        show('校验通过。保存后双击 transtar-Setup.msi 安装。');
+        save.click();
+        return;
+      }
+      if (paused) show('已暂停 · ' + percent() + '，请保留此页。');
+      else if (corrupt) show('校验未通过，未保存文件。请重新下载。');
+      else show(offset ? '网络中断，保留此页即可续传。' : '连接失败，请重试或选择下方备用下载。');
+    } catch {
+      show('浏览器未能完成下载，请使用下方直接下载。');
+    } finally {
+      stop.hidden = true;
+      active = false;
+      main.removeAttribute('aria-disabled');
+      label.nodeValue = save.href ? '再次保存安装包' : offset ? '继续下载' : '重新下载';
+    }
+  });
+})();
 </script>
 </body></html>
 
